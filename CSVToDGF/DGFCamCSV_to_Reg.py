@@ -17,6 +17,7 @@ class Ui_MainWindow(object):
             msgBox.setText("Select CSV First")
         else:
             try:
+                ##TODO Channel em hexadecimanal(reg_d_word) e tipo de gravação 
                 with open('NewCams.reg', 'a+', encoding='ANSI') as newcams:
                     newcams.write('Windows Registry Editor Version 5.00\n')
                     newcams.write('[HKEY_LOCAL_MACHINE\SOFTWARE\Digifort\Gravacao\Cameras]\n')
@@ -174,6 +175,9 @@ class Ui_MainWindow(object):
         self.CSVFIlelabel.setText(_translate("MainWindow", "CSV File"))
         self.fileselectbutton.setText(_translate("MainWindow", "..."))
 import logo_rc
+## TODO: Add password field for registry file
+
+
 
 if __name__ == "__main__":
     import sys
