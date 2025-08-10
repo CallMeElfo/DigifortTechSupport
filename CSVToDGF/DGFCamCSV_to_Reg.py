@@ -17,8 +17,7 @@ class Ui_MainWindow(object):
             msgBox.setText("Select CSV First")
         else:
             try:
-                ##TODO Channel em hexadecimanal(reg_d_word) e tipo de gravação 
-                ## essa parte gera o arquivo .reg 
+                ##essa parte gera o arquivo .reg 
                 with open('NewCams.reg', 'a+', encoding='ANSI') as newcams:
                     newcams.write('Windows Registry Editor Version 5.00\n')
                     newcams.write('[HKEY_LOCAL_MACHINE\SOFTWARE\Digifort\Gravacao\Cameras]\n')
@@ -38,9 +37,14 @@ class Ui_MainWindow(object):
                         model = '"General_Model"=\"' + key['Model'] + '\"' 
                         ##escreve channel(em decimal?)
                         if "Channel" in key:
-                            channel = '"General_Channel"=\"' + str(key['Channel']) + '\"'
+                            ##channel = '"General_Channel"=\"' + str(key['Channel']) + '\"'
+                            channel_dec = int(key['Channel'])
+                            channel_hex = f"channel:08x"
+                            chanel = f'"General_Channel"=dword:{channel_hex}'
+
                         else:
-                            channel = '"General_Channel"=\"' + "1" + '\"'
+                            channel = '"General_Channel"=dword:00000001'
+
                         address = '"General_Connection_Address"=\"' + key['Address'] + '\"'
                         port = '"General_Connection_Port"=\"' + str(key['Port']) + '\"'
                         
